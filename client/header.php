@@ -1,8 +1,8 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
-  <div class="container-fluid">
+  <div class="container">
 
     <!-- Logo -->
-    <a class="navbar-brand" href="#">
+    <a class="navbar-brand" href="./">
       <img src="./public/logo.png" alt="Logo" class="logo-img">
     </a>
 
@@ -25,11 +25,14 @@
 
         <?php if (isset( $_SESSION['user']['username'])) { ?>
         <li class="nav-item">
-          <a class="nav-link" href="./server/requests.php?logout=true">Logout</a>
+          <a class="nav-link" href="./server/requests.php?logout=true">Logout(<?php echo ucfirst($_SESSION['user']['username']);?>)</a>
         </li>
 
         <li class="nav-item">
           <a class="nav-link" href="?ask=true">Ask Question</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="?u_id=<?php echo $_SESSION['user']['user_id'] ?>">My Questions</a>
         </li>
         <?php } ?>
 
@@ -43,7 +46,7 @@
         </li>
         <?php } ?>
 
-        <li class="nav-item dropdown">
+        <!-- <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
             Category
           </a>
@@ -52,17 +55,17 @@
             <li><a class="dropdown-item" href="#">Technology</a></li>
             <li><a class="dropdown-item" href="#">General</a></li>
           </ul>
-        </li>
+        </li> -->
 
         <li class="nav-item">
-          <a class="nav-link" href="#">Latest Question</a>
+          <a class="nav-link" href="?latest=true">Latest Question</a>
         </li>
 
       </ul>
 
       <!-- Search -->
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search questions...">
+      <form class="d-flex" action="">
+        <input class="form-control me-2" name="search" type="search" placeholder="Search questions...">
         <button class="btn btn-primary" type="submit">Search</button>
       </form>
 

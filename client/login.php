@@ -13,17 +13,21 @@
 <input type="password" class="form-control" name="u_password">
 </div>
 
-<div class="offset-sm-3 col-6">
+<div class="offset-sm-3 col-6 margin-bottom-15">
 <button type="submit" name="login" class="btn btn-primary">Login</button>
 </div>
 
-</form>
-</div>
+<div class="offset-sm-3 col-6 margin-bottom-15">
 <?php
-session_start();
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
 
 if (isset($_SESSION['error'])) {
-    echo "<p style='color:red;'>".$_SESSION['error']."</p>";
+    echo "<p class='form-control' style='color:red;'>".$_SESSION['error']."</p>";
     unset($_SESSION['error']);
 }
 ?>
+</div>
+</form>
+</div>
